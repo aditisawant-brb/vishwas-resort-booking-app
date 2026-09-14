@@ -1,0 +1,382 @@
+/* ==========================================
+                AMENITIES
+========================================== */
+
+.amenities-section{
+
+    padding:clamp(80px,8vw,120px) 0;
+
+    background:linear-gradient(
+        to bottom,
+        #f7f3ea,
+        #fefcf8
+    );
+
+}
+
+
+/* ==========================================
+                HEADING
+========================================== */
+
+.section-tag{
+
+    color:var(--gold);
+
+    font-size:clamp(.85rem,1.5vw,.95rem);
+
+    letter-spacing:4px;
+
+    font-weight:600;
+
+    text-transform:uppercase;
+
+}
+
+.section-heading{
+
+    font-family:"Playfair Display",serif;
+
+    color:var(--primary);
+
+    font-size:clamp(2.2rem,5vw,3.4rem);
+
+    margin:15px 0;
+
+}
+
+.section-description{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:#666;
+
+    line-height:1.9;
+
+    font-size:clamp(1rem,2vw,1.08rem);
+
+}
+
+
+/* ==========================================
+                CARD
+========================================== */
+
+.amenity-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:28px;
+
+    height:430px;
+
+    cursor:pointer;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+
+    transition:.45s ease;
+
+}
+
+.amenity-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 30px 60px rgba(0,0,0,.20);
+
+}
+
+
+/* ==========================================
+                IMAGE
+========================================== */
+
+.amenity-image{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.7s;
+
+}
+
+.amenity-card:hover .amenity-image{
+
+    transform:scale(1.1);
+
+}
+
+
+/* ==========================================
+                OVERLAY
+========================================== */
+
+.amenity-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+
+        to top,
+
+        rgba(0,0,0,.88),
+
+        rgba(0,0,0,.20)
+
+    );
+
+    display:flex;
+
+    align-items:flex-end;
+
+    padding:35px;
+
+    transition:.35s;
+
+}
+
+.amenity-card:hover .amenity-overlay{
+
+    background:linear-gradient(
+
+        to top,
+
+        rgba(23,59,45,.88),
+
+        rgba(0,0,0,.18)
+
+    );
+
+}
+
+
+/* ==========================================
+                CONTENT
+========================================== */
+
+.amenity-content{
+
+    color:white;
+
+    transform:translateY(15px);
+
+    transition:.35s;
+
+}
+
+.amenity-card:hover .amenity-content{
+
+    transform:translateY(0);
+
+}
+
+.amenity-content h3{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:clamp(1.6rem,3vw,2rem);
+
+    margin-bottom:15px;
+    color:beige
+
+}
+
+.amenity-content p{
+
+    color:#f1f1f1;
+
+    line-height:1.8;
+
+    margin:0;
+
+    font-size:clamp(.95rem,2vw,1rem);
+
+}
+/* ==========================================
+                TABLET
+========================================== */
+
+@media(max-width:992px){
+
+    .amenities-section{
+
+        padding:90px 0;
+
+    }
+
+    .section-heading{
+
+        font-size:2.6rem;
+
+    }
+
+    .section-description{
+
+        max-width:600px;
+
+    }
+
+    .amenity-card{
+
+        height:380px;
+
+    }
+
+    .amenity-overlay{
+
+        padding:28px;
+
+    }
+
+}
+
+
+/* ==========================================
+                MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+    .amenities-section{
+
+        padding:80px 0;
+
+    }
+
+    .section-heading{
+
+        font-size:2.3rem;
+
+    }
+
+    .section-description{
+
+        font-size:1rem;
+
+        line-height:1.8;
+
+    }
+
+    .amenity-card{
+
+        height:340px;
+
+        border-radius:22px;
+
+    }
+
+    .amenity-overlay{
+
+        padding:24px;
+
+    }
+
+    .amenity-content h3{
+
+        margin-bottom:10px;
+
+    }
+
+}
+
+
+/* ==========================================
+            SMALL MOBILE
+========================================== */
+
+@media(max-width:576px){
+
+    .section-tag{
+
+        letter-spacing:3px;
+
+        font-size:.8rem;
+
+    }
+
+    .section-heading{
+
+        font-size:2rem;
+
+    }
+
+    .section-description{
+
+        font-size:.95rem;
+
+    }
+
+    .amenity-card{
+
+        height:300px;
+
+        border-radius:18px;
+
+    }
+
+    .amenity-overlay{
+
+        padding:20px;
+
+    }
+
+    .amenity-content h3{
+
+        font-size:1.5rem;
+
+    }
+
+    .amenity-content p{
+
+        font-size:.9rem;
+
+        line-height:1.6;
+
+    }
+
+}
+
+
+/* ==========================================
+        LANDSCAPE PHONES
+========================================== */
+
+@media(max-height:600px){
+
+    .amenity-card{
+
+        height:280px;
+
+    }
+
+}
+
+
+/* ==========================================
+        REDUCED MOTION
+========================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    .amenity-card,
+
+    .amenity-image,
+
+    .amenity-content,
+
+    .amenity-overlay{
+
+        transition:none;
+
+    }
+
+}

@@ -1,0 +1,581 @@
+/* ==========================================
+                FOOTER
+========================================== */
+
+.footer{
+
+    background:#10381F;
+
+    color:white;
+
+    padding:clamp(70px,8vw,90px) 0 30px;
+
+}
+
+
+/* ==========================================
+                LOGO
+========================================== */
+
+.footer-logo{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:clamp(1.8rem,4vw,2.3rem);
+
+    color:var(--gold);
+
+    margin-bottom:20px;
+
+}
+
+
+/* ==========================================
+                TEXT
+========================================== */
+
+.footer-text{
+
+    color:#d8d8d8;
+
+    line-height:1.9;
+
+    font-size:clamp(.95rem,2vw,1rem);
+
+}
+
+
+/* ==========================================
+                HEADINGS
+========================================== */
+
+.footer-heading{
+
+    color:white;
+
+    font-weight:600;
+
+    margin-bottom:25px;
+
+    font-size:clamp(1.2rem,2vw,1.4rem);
+
+}
+
+
+/* ==========================================
+            QUICK LINKS
+========================================== */
+
+.footer-links{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.footer-links li{
+
+    margin-bottom:15px;
+
+}
+
+.footer-links a{
+
+    color:#dcdcdc;
+
+    text-decoration:none;
+
+    transition:.35s;
+
+}
+
+.footer-links a:hover{
+
+    color:var(--gold);
+
+    padding-left:8px;
+
+}
+
+
+/* ==========================================
+                CONTACT
+========================================== */
+
+.footer p{
+
+    color:#d8d8d8;
+
+    line-height:1.8;
+
+}
+
+
+/* ==========================================
+            LOCATION BUTTON
+========================================== */
+
+.location-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:12px;
+
+    color:var(--gold);
+
+    text-decoration:none;
+
+    transition:.35s;
+
+}
+
+.location-btn:hover{
+
+    color:white;
+
+}
+
+
+/* ==========================================
+            SOCIAL ICONS
+========================================== */
+
+.social-icons{
+
+    display:flex;
+
+    gap:18px;
+
+    margin:22px 0;
+
+}
+
+.social-icons a{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:1.2rem;
+
+    transition:.35s;
+
+}
+
+.social-icons a:hover{
+
+    background:var(--gold);
+
+    color:#10381F;
+
+    transform:translateY(-5px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+
+}
+/* ==========================================
+                QUOTE
+========================================== */
+
+.footer-quote{
+
+    margin-top:30px;
+
+    padding:22px;
+
+    background:rgba(255,255,255,.05);
+
+    border-left:4px solid var(--gold);
+
+    border-radius:15px;
+
+}
+
+.footer-quote p{
+
+    margin-bottom:8px;
+
+    color:white;
+
+    font-style:italic;
+
+    line-height:1.8;
+
+}
+
+.footer-quote span{
+
+    color:var(--gold);
+
+    font-size:.9rem;
+
+}
+
+
+/* ==========================================
+                DIVIDER
+========================================== */
+
+.footer-line{
+
+    border-color:rgba(255,255,255,.15);
+
+    margin:60px 0 30px;
+
+}
+
+
+/* ==========================================
+                COPYRIGHT
+========================================== */
+
+.copyright{
+
+    text-align:center;
+
+    color:#bdbdbd;
+
+    font-size:.95rem;
+
+    line-height:1.8;
+
+}
+
+
+/* ==========================================
+                TABLET
+========================================== */
+
+@media(max-width:992px){
+
+.footer{
+
+    text-align:center;
+
+}
+
+.footer-logo{
+
+    font-size:2rem;
+
+}
+
+.footer-text{
+
+    max-width:650px;
+
+    margin:0 auto;
+
+}
+
+.social-icons{
+
+    justify-content:center;
+
+}
+
+.footer-heading{
+
+    margin-top:35px;
+
+}
+
+.location-btn{
+
+    justify-content:center;
+
+}
+
+}
+
+
+/* ==========================================
+                MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+.footer{
+
+    padding:70px 0 25px;
+
+}
+
+.footer-heading{
+
+    margin-top:30px;
+
+}
+
+.footer-line{
+
+    margin:45px 0 25px;
+
+}
+
+.social-icons{
+
+    gap:14px;
+
+}
+
+.social-icons a{
+
+    width:44px;
+
+    height:44px;
+
+    font-size:1.1rem;
+
+}
+
+.footer-quote{
+
+    padding:18px;
+
+}
+
+}
+
+
+/* ==========================================
+            SMALL MOBILE
+========================================== */
+
+@media(max-width:576px){
+
+.footer-logo{
+
+    font-size:1.8rem;
+
+}
+
+.footer-text{
+
+    font-size:.95rem;
+
+}
+
+.footer-links li{
+
+    margin-bottom:10px;
+
+}
+
+.footer-links a{
+
+    font-size:.95rem;
+
+}
+
+.location-btn{
+
+    font-size:.95rem;
+
+}
+
+.footer-heading{
+
+    font-size:1.2rem;
+
+}
+
+.footer-quote{
+
+    border-radius:12px;
+
+    padding:16px;
+
+}
+
+.footer-quote p{
+
+    font-size:.95rem;
+
+}
+
+.footer-quote span{
+
+    font-size:.85rem;
+
+}
+
+.copyright{
+
+    font-size:.85rem;
+
+}
+
+}
+
+
+/* ==========================================
+        LANDSCAPE PHONES
+========================================== */
+
+@media(max-height:600px){
+
+.footer{
+
+    padding:60px 0 20px;
+
+}
+
+}
+
+
+/* ==========================================
+        REDUCED MOTION
+========================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+.social-icons a,
+
+.footer-links a,
+
+.location-btn{
+
+    transition:none;
+
+}
+
+}
+/* ==========================================
+            ADMIN PORTAL
+========================================== */
+
+.copyright{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.admin-link{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#bdbdbd;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    font-size:.95rem;
+
+}
+
+.admin-link svg{
+
+    font-size:1rem;
+
+}
+
+.admin-link:hover{
+
+    color:var(--gold);
+
+}
+
+
+/* ==========================================
+            MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+.copyright{
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    text-align:center;
+
+    gap:15px;
+
+}
+
+}
+/* ==========================================
+            ADMIN PORTAL
+========================================== */
+
+.copyright{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.admin-link{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#bdbdbd;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    font-size:.95rem;
+
+    font-weight:500;
+
+}
+
+.admin-link svg{
+
+    font-size:1.05rem;
+
+}
+
+.admin-link:hover{
+
+    color:var(--gold);
+
+}

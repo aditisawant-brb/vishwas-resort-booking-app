@@ -1,0 +1,228 @@
+/* =========================================================
+            PREMIUM HERO SECTION (HOTEL & RESORT STYLE)
+   ========================================================= */
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  
+  /* Rich, smooth dark gradient to make white/gold text pop naturally without harsh shadows */
+  background-image: 
+    linear-gradient(
+      rgba(0, 0, 0, 0.55) 0%, 
+      rgba(0, 0, 0, 0.45) 50%, 
+      rgba(0, 0, 0, 0.65) 100%
+    ),
+    url("../assets/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  /* Flex layout to keep everything vertically centered */
+  display: flex;
+  align-items: center;
+}
+
+/* Forces the overlay wrapper to span the full viewport width */
+.hero-overlay {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Aligns perfectly with the standard Bootstrap container */
+.hero-row {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 120px; /* Comfortably clears the fixed navbar */
+  padding-bottom: 120px;
+}
+
+/* =========================================================
+                TYPOGRAPHY & ACCENTS
+   ========================================================= */
+
+/* Location Tag - Clean, elegant & modern */
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  color: #E2D4C9 !important; /* Soft sand/gold color */
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.hero-location:hover {
+  color: #FFFFFF !important;
+}
+
+/* Hero Title - Timeless Serif look */
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+
+/* Soft, luxurious warm gold highlight instead of bright yellow */
+.hero-highlight {
+  color: #D4AF37 !important; /* Elegant Metallic Gold */
+}
+
+/* Hero Description */
+.hero-description {
+  max-width: 600px;
+  color: #F5F1E8 !important; /* Warm ivory for softer contrast reading */
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.8vw, 1.1rem);
+  line-height: 1.75;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+/* =========================================================
+             ELEGANT LUXURY BUTTONS (NO CLUNKY BORDERS)
+   ========================================================= */
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Primary Button: Forest Green Solid (Aligns with brand color) */
+.hero-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1A331E !important; /* Forest Green */
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 4px; /* Classy luxury sharp-rounded edge instead of pill capsule */
+  padding: 14px 32px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-btn:hover {
+  background-color: #D4AF37 !important; /* Transitions to Elegant Gold */
+  color: #1A331E !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Secondary Button: Premium Frosted Glass Outline */
+.hero-outline-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.08) !important; /* Sophisticated glassmorphism */
+  backdrop-filter: blur(4px);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important; /* Thin, elegant border */
+  border-radius: 4px;
+  padding: 14px 32px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-outline-btn:hover {
+  background-color: #FFFFFF !important;
+  color: #1A331E !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+                    SCROLL INDICATOR
+   ========================================================= */
+
+.scroll-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
+
+.scroll-indicator span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  color: #E2D4C9 !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.mouse {
+  width: 24px;
+  height: 40px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.wheel {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: #D4AF37;
+  animation: scrollWheel 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+/* =========================================================
+                     RESPONSIVE TWEAKS
+   ========================================================= */
+
+@media (max-width: 992px) {
+  .hero-row {
+    padding-top: 100px;
+    padding-bottom: 80px;
+    text-align: center;
+    justify-content: center;
+  }
+  .hero-description {
+    margin: 0 auto 32px auto;
+  }
+  .hero-buttons {
+    justify-content: center;
+  }
+  .scroll-indicator {
+    display: none; /* Hide on smaller viewports for cleaner aesthetics */
+  }
+}

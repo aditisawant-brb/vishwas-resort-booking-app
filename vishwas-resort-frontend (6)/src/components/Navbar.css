@@ -1,0 +1,78 @@
+/* =========================================================
+                      NAVBAR STYLES
+   ========================================================= */
+.custom-navbar {
+  background-color: rgba(250, 246, 240, 0.95) !important; /* Soft cream with slight transparency */
+  backdrop-filter: blur(10px); /* Modern frosted-glass effect */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 15px 0;
+  transition: all 0.3s ease;
+}
+
+/* Brand Logo & Text */
+.logo-img {
+  height: 45px;
+  width: auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: #1A331E !important; /* Dark Forest Green */
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Links */
+.custom-navbar .nav-link {
+  font-family: 'Montserrat', sans-serif;
+  color: #555555 !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 16px !important;
+  transition: color 0.3s ease;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+  color: #1A331E !important; /* Turns dark green on hover/active scroll */
+  font-weight: 600;
+}
+
+/* =========================================================
+             THE "BOOK NOW" CAPSULE BUTTON
+   ========================================================= */
+.book-btn {
+  background-color: #1A331E !important; /* Forest Green */
+  color: #ffffff !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  padding: 10px 24px !important;
+  border-radius: 30px !important; /* Pill/Capsule shape */
+  text-decoration: none !important;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(26, 51, 30, 0.2);
+  text-align: center;
+}
+
+.book-btn:hover {
+  background-color: #2c4c31 !important; /* Slightly lighter green on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(26, 51, 30, 0.3);
+  color: #ffffff !important;
+}
+
+/* Mobile Toggle Hamburger Button */
+.navbar-toggler {
+  border: none !important;
+  outline: none !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(26, 51, 30, 0.8)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}

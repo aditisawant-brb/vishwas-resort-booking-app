@@ -1,0 +1,914 @@
+/* ======================================================
+   GALLERY SECTION
+====================================================== */
+
+.gallery-section{
+
+    padding:110px 0;
+
+    background:#f8f5ef;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+
+/* ======================================================
+   HEADING
+====================================================== */
+
+.gallery-heading{
+
+    max-width:850px;
+
+    margin:0 auto 70px;
+
+    text-align:center;
+
+    padding:0 20px;
+
+}
+
+.gallery-tag{
+
+    display:inline-block;
+
+    color:#f7ce9b;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
+
+}
+
+.gallery-heading h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:clamp(2.2rem,5vw,3.2rem);
+
+    color:#173b2d;
+
+    margin-bottom:20px;
+
+}
+
+.gallery-heading p{
+
+    font-size:1.05rem;
+
+    line-height:1.9;
+
+    color:#666;
+
+}
+
+
+/* ======================================================
+   SWIPER
+====================================================== */
+
+.gallerySwiper{
+
+    width:92%;
+
+    max-width:1450px;
+
+    height:78vh;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    box-shadow:0 30px 70px rgba(0,0,0,.18);
+
+}
+
+
+/* ======================================================
+   SLIDE
+====================================================== */
+
+.gallery-slide{
+
+    position:relative;
+
+    width:100%;
+
+    height:78vh;
+
+    background-size:cover;
+
+    background-position:center;
+
+    overflow:hidden;
+
+}
+
+
+/* Dark Overlay */
+
+.gallery-slide::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+
+    rgba(0, 0, 0, 0.019),
+
+    rgba(0, 0, 0, 0.047)
+
+    );
+
+}
+
+
+/* ======================================================
+   PROGRESS
+====================================================== */
+
+.slide-progress{
+
+    position:absolute;
+
+    top:30px;
+
+    right:35px;
+
+    padding:12px 20px;
+
+    border-radius:40px;
+
+    background:rgba(212, 208, 208, 0.398);
+
+    backdrop-filter:blur(12px);
+
+    color:white;
+
+    z-index:10;
+
+    font-weight:600;
+
+}
+
+.slide-progress span{
+
+    color:rgb(16, 10, 10);
+
+}
+
+.progress-divider{
+
+    color:white !important;
+
+    margin:0 8px;
+
+}
+
+
+/* ======================================================
+   CONTENT
+====================================================== */
+
+.slide-content{
+
+    position:absolute;
+
+    left:60px;
+
+    bottom:60px;
+
+    max-width:620px;
+
+    color:white;
+
+    z-index:10;
+
+}
+
+.slide-tag{
+
+    color:#d4af37;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    font-size:.9rem;
+
+    margin-bottom:18px;
+
+}
+
+.slide-content h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+    line-height:1.1;
+    color:beige;
+}
+
+.slide-content p{
+
+    font-size:1.1rem;
+
+    line-height:1.9;
+
+    max-width:560px;
+
+}
+
+
+/* ======================================================
+   SWIPER BUTTONS
+====================================================== */
+
+.swiper-button-next,
+
+.swiper-button-prev{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:50%;
+
+    background:rgba(183, 178, 178, 0);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.swiper-button-next:hover,
+
+.swiper-button-prev:hover{
+
+    background:rgba(235, 226, 226, 0);
+
+    color:#173b2d;
+
+}
+
+.swiper-button-next::after,
+
+.swiper-button-prev::after{
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+
+/* ======================================================
+   PAGINATION
+====================================================== */
+
+.swiper-pagination-bullet{
+
+    width:12px;
+
+    height:12px;
+
+    background:white;
+
+    opacity:.45;
+
+}
+
+.swiper-pagination-bullet-active{
+
+    background:#d8a815;
+
+    opacity:1;
+
+}
+/* ======================================================
+   FLOATING GUIDE
+====================================================== */
+
+.guide-button{
+
+    position:absolute;
+
+    right:30px;
+
+    bottom:20px;
+
+    z-index:20;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    transition:.3s;
+
+}
+
+.guide-button:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+/* ======================================================
+   GUIDE IMAGE
+====================================================== */
+
+.guide-ring{
+
+    width:170px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+}
+
+.guide-ring img{
+
+    width:100%;
+
+    height:auto;
+
+    object-fit:contain;
+
+    filter:drop-shadow(0 10px 20px rgba(252, 245, 245, 0.906));
+
+}
+
+
+/* ======================================================
+   TOOLTIP
+====================================================== */
+
+.guide-tooltip{
+
+    position:absolute;
+
+    right:120px;
+
+    bottom:150px;
+
+    background:rgba(255,255,255,.96);
+
+    color:var(--primary);
+
+    padding:12px 18px;
+
+    border-radius:30px;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+    opacity:1;
+
+    transform:none;
+
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+
+    animation:guidePulse 2s ease-in-out infinite;
+
+}
+.guide-button:hover .guide-tooltip{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+/* ======================================================
+   POPUP
+====================================================== */
+
+.guide-popup{
+
+    position:absolute;
+
+    right:170px;
+
+    bottom:40px;
+
+    width:330px;
+
+    padding:25px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    color:white;
+
+    z-index:30;
+
+    animation:popup .35s ease;
+
+}
+
+@keyframes popup{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ======================================================
+   POPUP HEADER
+====================================================== */
+
+.guide-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:18px;
+
+}
+
+.guide-avatar{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid white;
+
+}
+
+.guide-top h4{
+
+    margin:0;
+
+    font-size:1.1rem;
+color:rgb(157, 237, 125);
+    font-weight:600;
+
+}
+
+.guide-top span{
+
+    font-size:.85rem;
+
+    color:#ededed;
+
+}
+
+
+/* ======================================================
+   POPUP TEXT
+====================================================== */
+
+.guide-popup p{
+
+    margin:18px 0;
+
+    line-height:1.8;
+
+    font-size:.95rem;
+
+}
+
+
+/* ======================================================
+   BUTTON
+====================================================== */
+
+.guide-btn{
+
+    border:none;
+
+    background:#d4af37;
+
+    color:#173b2d;
+
+    padding:12px 22px;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.guide-btn:hover{
+
+    background:white;
+
+}
+
+
+/* ======================================================
+   FLOATING ANIMATION
+====================================================== */
+
+.guide-ring{
+
+    animation:floatGuide 4s ease-in-out infinite;
+
+}
+
+@keyframes floatGuide{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media(max-width:992px){
+
+    .gallerySwiper{
+
+        height:68vh;
+
+    }
+
+    .slide-content{
+
+        left:35px;
+
+        bottom:35px;
+
+    }
+
+    .slide-content h2{
+
+        font-size:2.7rem;
+
+    }
+
+    .guide-ring{
+
+        width:135px;
+
+    }
+
+    .guide-popup{
+
+        width:290px;
+
+        right:140px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .gallery-section{
+
+        padding:80px 0;
+
+    }
+
+    .gallerySwiper{
+
+        height:60vh;
+
+        border-radius:18px;
+
+    }
+
+    .slide-content{
+
+        left:20px;
+
+        right:20px;
+
+        bottom:20px;
+
+    }
+
+    .slide-content h2{
+
+        font-size:2rem;
+
+    }
+
+    .slide-content p{
+
+        font-size:.95rem;
+
+    }
+
+    .guide-ring{
+
+        width:95px;
+
+    }
+
+    .guide-tooltip{
+
+        display:none;
+
+    }
+
+    .guide-popup{
+
+        width:calc(100% - 40px);
+
+        left:20px;
+
+        right:20px;
+
+        bottom:95px;
+
+    }
+
+    .swiper-button-next,
+
+    .swiper-button-prev{
+
+        display:none;
+
+    }
+
+}
+/* ==========================================
+            SMALL MOBILE
+========================================== */
+
+@media(max-width:576px){
+
+.gallery-heading{
+
+    margin-bottom:45px;
+
+}
+
+.gallery-heading h2{
+
+    font-size:2rem;
+
+}
+
+.gallery-heading p{
+
+    font-size:.95rem;
+
+}
+
+.gallerySwiper{
+
+    width:95%;
+
+    height:55vh;
+
+}
+
+.gallery-slide{
+
+    height:55vh;
+
+}
+
+.slide-progress{
+
+    top:15px;
+
+    right:15px;
+
+    padding:8px 14px;
+
+    font-size:.8rem;
+
+}
+
+.slide-tag{
+
+    font-size:.75rem;
+
+    letter-spacing:3px;
+
+}
+
+.slide-content{
+
+    left:16px;
+
+    right:16px;
+
+    bottom:18px;
+
+}
+
+.slide-content h2{
+
+    font-size:1.8rem;
+
+    margin-bottom:12px;
+
+}
+
+.slide-content p{
+
+    font-size:.9rem;
+
+    line-height:1.6;
+
+}
+
+.guide-ring{
+
+    width:80px;
+
+}
+
+.guide-popup{
+
+    width:92%;
+
+    left:4%;
+
+    right:4%;
+
+    bottom:85px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+}
+
+.guide-avatar{
+
+    width:45px;
+
+    height:45px;
+
+}
+
+.guide-top h4{
+
+    font-size:1rem;
+
+}
+
+.guide-top span{
+
+    font-size:.75rem;
+
+}
+
+.guide-popup p{
+
+    font-size:.9rem;
+
+}
+
+.guide-btn{
+
+    width:100%;
+
+    padding:10px;
+
+}
+
+}
+
+
+/* ==========================================
+        LANDSCAPE PHONES
+========================================== */
+
+@media(max-height:600px){
+
+.gallerySwiper{
+
+    height:420px;
+
+}
+
+.gallery-slide{
+
+    height:420px;
+
+}
+
+}
+
+
+/* ==========================================
+        REDUCED MOTION
+========================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+.gallery-slide,
+
+.guide-ring,
+
+.guide-popup,
+
+.swiper-button-next,
+
+.swiper-button-prev{
+
+    animation:none;
+
+    transition:none;
+
+}
+
+}
+
+@keyframes guidePulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}

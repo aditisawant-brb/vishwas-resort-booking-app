@@ -1,0 +1,16 @@
+/* src/index.css */
+
+/* Reset HTML, Body, and #root to span edge-to-edge */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden;
+  background-color: #FAF6F0; /* Soft, warm resort cream */
+}
+
+/* Ensure images and boxes do not break horizontal layout boundaries */
+* {
+  box-sizing: border-box;
+}

@@ -1,0 +1,461 @@
+/* ==========================================
+                CTA SECTION
+========================================== */
+
+.cta-section{
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.60),
+            rgba(0,0,0,.60)
+        ),
+        url("../assets/images/night_time.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-attachment:fixed;
+
+    padding:clamp(80px,8vw,120px) 0;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.cta-overlay{
+
+    width:100%;
+
+    height:100%;
+
+}
+
+
+/* ==========================================
+                    TAG
+========================================== */
+
+.cta-tag{
+
+    color:var(--gold);
+
+    font-size:clamp(.85rem,1.5vw,.95rem);
+
+    font-weight:600;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+
+}
+
+
+/* ==========================================
+                    TITLE
+========================================== */
+
+.cta-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:clamp(2.4rem,6vw,3.8rem);
+
+    color:white;
+
+    line-height:1.2;
+
+    margin-bottom:30px;
+
+}
+
+
+/* ==========================================
+                DESCRIPTION
+========================================== */
+
+.cta-description{
+
+    color:#f3f3f3;
+
+    font-size:clamp(1rem,2vw,1.05rem);
+
+    line-height:2;
+
+    max-width:850px;
+
+    margin:auto;
+
+}
+
+
+/* ==========================================
+            VILLA HIGHLIGHT
+========================================== */
+
+.villa-highlight{
+
+    max-width:700px;
+
+    margin:50px auto;
+
+    padding:clamp(20px,4vw,30px);
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.villa-highlight h4{
+
+    color:var(--gold);
+
+    font-family:"Playfair Display",serif;
+
+    margin-bottom:15px;
+
+}
+
+.villa-highlight p{
+
+    color:white;
+
+    line-height:1.8;
+
+    margin:0;
+
+}
+
+
+/* ==========================================
+                FEATURES
+========================================== */
+
+.cta-features{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:40px;
+
+    margin-bottom:55px;
+
+}
+
+.feature-item{
+
+    color:white;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.feature-item:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.feature-item span{
+
+    display:block;
+
+    font-size:2.4rem;
+
+    margin-bottom:12px;
+
+}
+
+.feature-item h6{
+
+    margin:0;
+
+    font-weight:500;
+
+}
+/* ==========================================
+                CTA BUTTONS
+========================================== */
+
+.cta-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+}
+
+.cta-buttons .btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:
+        clamp(12px,2vw,14px)
+        clamp(28px,5vw,38px);
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    text-decoration:none;
+
+}
+
+.cta-buttons .btn-success{
+
+    background:var(--primary);
+
+    border:none;
+
+}
+
+.cta-buttons .btn-success:hover{
+
+    background:var(--secondary);
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.20);
+
+}
+
+.cta-buttons .btn-outline-light{
+
+    border:2px solid white;
+
+}
+
+.cta-buttons .btn-outline-light:hover{
+
+    background:white;
+
+    color:var(--primary);
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.20);
+
+}
+
+
+/* ==========================================
+                TABLET
+========================================== */
+
+@media(max-width:992px){
+
+    .cta-title{
+
+        font-size:3rem;
+
+    }
+
+    .cta-description{
+
+        max-width:700px;
+
+    }
+
+    .cta-features{
+
+        gap:30px;
+
+    }
+
+}
+
+
+/* ==========================================
+                MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+    .cta-section{
+
+        padding:80px 0;
+
+        background-attachment:scroll;
+
+    }
+
+    .cta-title{
+
+        font-size:2.3rem;
+
+    }
+
+    .cta-description{
+
+        line-height:1.8;
+
+    }
+
+    .villa-highlight{
+
+        margin:40px auto;
+
+    }
+
+    .cta-features{
+
+        gap:25px;
+
+    }
+
+    .feature-item{
+
+        width:120px;
+
+    }
+
+    .feature-item span{
+
+        font-size:2rem;
+
+    }
+
+    .cta-buttons{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .cta-buttons .btn{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
+}
+
+
+/* ==========================================
+            SMALL MOBILE
+========================================== */
+
+@media(max-width:576px){
+
+    .cta-tag{
+
+        letter-spacing:2px;
+
+        font-size:.8rem;
+
+    }
+
+    .cta-title{
+
+        font-size:2rem;
+
+    }
+
+    .cta-description{
+
+        font-size:.95rem;
+
+    }
+
+    .villa-highlight{
+
+        border-radius:18px;
+
+        padding:20px;
+
+    }
+
+    .villa-highlight h4{
+
+        font-size:1.3rem;
+
+    }
+
+    .feature-item{
+
+        width:100px;
+
+    }
+
+    .feature-item span{
+
+        font-size:1.8rem;
+
+    }
+
+    .feature-item h6{
+
+        font-size:.9rem;
+
+    }
+
+    .cta-buttons .btn{
+
+        max-width:280px;
+
+    }
+
+}
+
+
+/* ==========================================
+        LANDSCAPE PHONES
+========================================== */
+
+@media(max-height:600px){
+
+    .cta-section{
+
+        padding:70px 0;
+
+    }
+
+}
+
+
+/* ==========================================
+        REDUCED MOTION
+========================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    .feature-item,
+
+    .cta-buttons .btn{
+
+        transition:none;
+
+    }
+
+}
