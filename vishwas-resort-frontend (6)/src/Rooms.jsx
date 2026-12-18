@@ -67,24 +67,50 @@ const Rooms = () => {
         }
     };
 
-    const handleAddBlock = async (e, roomNumber) => {
-        e.preventDefault();
-        const blockData = { ...newBlock, roomNumber };
+    
+const handleAddBlock = async (e, roomNumber) => {
+    e.preventDefault();
 
-        try {
-            await api(`/api/rooms/${roomNumber}/maintenance`, {
-                method: 'POST',
-                admin: true,
-                body: JSON.stringify(blockData)
-            });
-            fetchDashboardData();
-        } catch (err) {
-            setMaintenanceBlocks([...maintenanceBlocks, { ...blockData, id: Date.now() }]);
-        }
+    const blockData = { ...newBlock, roomNumber };
+
+    try {
+        await api(`/api/rooms/${roomNumber}/maintenance`, {
+            method: 'POST',
+            admin: true,
+            body: JSON.stringify(blockData)
+        });
+
+        await fetchDashboardData();
+
+        alert(`Maintenance successfully scheduled for Room ${roomNumber}.`);
 
         setNewBlock({ startDate: '', endDate: '', reason: '' });
         setShowBlockForm(null);
-    };
+
+    } catch (err) {
+        const message = err.message || "Unknown error";
+
+        const isBookingConflict =
+            message.includes("409 CONFLICT") ||
+            message.toLowerCase().includes("already allocated");
+
+        if (isBookingConflict) {
+            alert(
+                `ROOM BOOKING CONFLICT\n\n` +
+                `Room: ${roomNumber}\n\n` +
+                `Maintenance cannot be scheduled because this room is already allocated to a booking.\n\n` +
+                `Details: ${message}`
+            );
+        } else {
+            alert(
+                `MAINTENANCE SCHEDULING FAILED\n\n${message}`
+            );
+        }
+
+        console.error("Failed to add maintenance block:", err);
+    }
+};
+
 
     const getDaysInMonth = (month, year) => new Date(year, month + 1, 0).getDate();
     const getFirstDayOfMonth = (month, year) => new Date(year, month, 1).getDay();

@@ -41,4 +41,19 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     @Query("SELECT b FROM Booking b WHERE b.status IN (com.vishwasresort.vishwas_resort_backend.entity.BookingStatus.CONFIRMED, com.vishwasresort.vishwas_resort_backend.entity.BookingStatus.CHECKED_IN) " +
            "AND b.checkInDate <= :endDate AND b.checkOutDate >= :startDate")
     List<Booking> findBookingsOverlappingRange(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+
+    @Query("""
+    SELECT b FROM Booking b
+    WHERE b.status IN (
+        com.vishwasresort.vishwas_resort_backend.entity.BookingStatus.CONFIRMED,
+        com.vishwasresort.vishwas_resort_backend.entity.BookingStatus.CHECKED_IN
+    )
+    AND b.checkInDate < :checkOutDate
+    AND b.checkOutDate > :checkInDate
+""")
+List<Booking> findActiveBookingsOverlappingStay(
+        @Param("checkInDate") LocalDate checkInDate,
+        @Param("checkOutDate") LocalDate checkOutDate
+);
+
 }

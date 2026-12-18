@@ -1,16 +1,104 @@
-/* src/index.css */
+/* =========================================================
+   GLOBAL CSS CUSTOM PROPERTIES & BASE RESET
+   ========================================================= */
+:root {
+  /* Palette */
+  --cream:       #F9F6F1;
+  --cream-alt:   #F3EEE8;
+  --stone:       #E8E1D8;
+  --warm-grey:   #9A9187;
+  --charcoal:    #2C2C2C;
+  --forest:      #1D3D22;
+  --forest-deep: #132B17;
+  --gold:        #B8922A;
+  --gold-light:  #D4AF37;
 
-/* Reset HTML, Body, and #root to span edge-to-edge */
-html, body, #root {
-  margin: 0;
-  padding: 0;
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow-x: hidden;
-  background-color: #FAF6F0; /* Soft, warm resort cream */
+  /* Typography */
+  --font-serif:  'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans:   'Inter', 'Montserrat', system-ui, sans-serif;
+
+  /* Spacing rhythm */
+  --section-pad: clamp(80px, 9vw, 130px);
+
+  /* Navbar height reference */
+  --nav-h: 85px;
+
+  /* Easing */
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
 }
 
-/* Ensure images and boxes do not break horizontal layout boundaries */
-* {
+/* Base reset */
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--cream);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Utility: full-bleed section */
+.full-width-section {
+  width: 100vw !important;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw !important;
+  margin-right: -50vw !important;
+}
+
+/* Utility: section eyebrow tag */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+/* ==========================================
+   GLOBAL CONTAINER OVERRIDE
+   ========================================== */
+.container {
+  width: 95% !important;
+  max-width: 95% !important;
+  margin: 0 auto !important;
+  padding: 0 !important; /* user requested no margin, ensure no extra spacing */
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 95% !important;
+    max-width: 95% !important;
+  }
 }

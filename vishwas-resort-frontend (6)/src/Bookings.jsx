@@ -30,6 +30,36 @@ const Bookings = () => {
   // Action input states matching backend
   const [allocatedRooms, setAllocatedRooms] = useState('');
   const [adminRemarks, setAdminRemarks] = useState('');
+  const roomOptions = ['101', '102', '103', '104'];
+  const [roomAvailability, setRoomAvailability] = useState({});
+const [availabilityLoading, setAvailabilityLoading] = useState(false);
+const [availabilityError, setAvailabilityError] = useState('');
+
+const getSelectedRoomNumbers = () =>
+  allocatedRooms
+    .split(',')
+    .map(room => room.trim())
+    .filter(Boolean);
+
+const toggleRoomSelection = (roomNumber) => {
+  // Never allow selection until availability has been verified.
+  if (roomAvailability[roomNumber] !== true) {
+    return;
+  }
+
+  setAllocatedRooms(current => {
+    const selected = current
+      .split(',')
+      .map(room => room.trim())
+      .filter(Boolean);
+
+    const updated = selected.includes(roomNumber)
+      ? selected.filter(room => room !== roomNumber)
+      : [...selected, roomNumber];
+
+    return updated.join(', ');
+  });
+};
   const [showActionModal, setShowActionModal] = useState(null); // 'CONFIRM'
 
   // Filter conditions
@@ -152,13 +182,60 @@ const Bookings = () => {
   };
 
   useEffect(() => {
-    fetchBookings();
-    // Fetch the resort's payment details once, for building the WhatsApp
-    // confirmation message - never hardcoded in this file.
-    api("/api/admin/settings/payment-details", { admin: true })
-      .then(setPaymentDetails)
-      .catch(() => {}); // Non-critical - the WhatsApp message just shows blanks if this fails.
-  }, [navigate]);
+  if (
+    showActionModal !== 'CONFIRM' ||
+    !selectedBooking?.checkInDate ||
+    !selectedBooking?.checkOutDate
+  ) {
+    return;
+  }
+
+  let cancelled = false;
+
+  const fetchRoomAvailability = async () => {
+    try {
+      setAvailabilityLoading(true);
+      setAvailabilityError('');
+      setRoomAvailability({});
+
+      const data = await api(
+        `/api/rooms/availability?checkInDate=${selectedBooking.checkInDate}&checkOutDate=${selectedBooking.checkOutDate}`,
+        { admin: true }
+      );
+
+      if (cancelled) return;
+
+      const availabilityMap = Object.fromEntries(
+        (data || []).map(room => [
+          room.roomNumber,
+          room.available
+        ])
+      );
+
+      setRoomAvailability(availabilityMap);
+    } catch (err) {
+      if (!cancelled) {
+        setAvailabilityError(
+          err.message || 'Could not load room availability.'
+        );
+      }
+    } finally {
+      if (!cancelled) {
+        setAvailabilityLoading(false);
+      }
+    }
+  };
+
+  fetchRoomAvailability();
+
+  return () => {
+    cancelled = true;
+  };
+}, [
+  showActionModal,
+  selectedBooking?.checkInDate,
+  selectedBooking?.checkOutDate
+]);
 
   const handleUpdateStatus = async (bookingId, newStatus) => {
     try {
@@ -173,7 +250,9 @@ const Bookings = () => {
       setActionLoading(false);
     }
   };
-
+useEffect(() => {
+  fetchBookings();
+}, []);
   const handleMarkPaymentCompleted = async (bookingId) => {
     try {
       setActionLoading(true);
@@ -522,15 +601,83 @@ const Bookings = () => {
               {selectedBooking.specialRequests && <p style={{ fontSize: '0.75rem', color: '#aaa', marginTop: '4px' }}>📝 {selectedBooking.specialRequests}</p>}
             </div>
             <div className="db-form-group">
-              <label>Room Allocation</label>
-              <input 
-                type="text" 
-                placeholder="e.g. Villa 101, Villa 102" 
-                className="db-form-input" 
-                value={allocatedRooms}
-                onChange={e => setAllocatedRooms(e.target.value)}
-              />
-            </div>
+  <label>SELECT ROOMS</label>
+
+  <p className="db-room-help">
+    Select one or more rooms for this booking.
+  </p>
+  {availabilityLoading && (
+  <p className="db-room-help">Checking availability for this guest's stay...</p>
+)}
+
+{availabilityError && (
+  <p style={{ color: '#ef4444', fontSize: '0.8rem' }}>
+    {availabilityError}
+  </p>
+)}
+
+{!availabilityLoading && !availabilityError && (
+  <p className="db-room-help">
+    <span style={{ color: '#10b981' }}>● Available</span>
+    {'  '}
+    <span style={{ color: '#ef4444' }}>● Unavailable</span>
+  </p>
+)}
+
+  <div className="db-room-grid">
+    {roomOptions.map(roomNumber => {
+  const isSelected = getSelectedRoomNumbers().includes(roomNumber);
+  const isAvailable = roomAvailability[roomNumber] === true;
+  const isUnavailable = roomAvailability[roomNumber] === false;
+
+  const statusText = availabilityLoading
+    ? 'Checking...'
+    : isAvailable
+      ? (isSelected ? 'Selected' : 'Available')
+      : isUnavailable
+        ? 'Unavailable'
+        : 'Not verified';
+
+  return (
+    <button
+      key={roomNumber}
+      type="button"
+      className={`db-room-option ${
+        isAvailable ? 'available' :
+        isUnavailable ? 'unavailable' : 'not-verified'
+      } ${isSelected ? 'selected' : ''}`}
+      aria-pressed={isSelected}
+      disabled={!isAvailable || availabilityLoading}
+      onClick={() => toggleRoomSelection(roomNumber)}
+    >
+      <span className="db-room-icon">
+        {isSelected ? '✓' : isAvailable ? '⌂' : isUnavailable ? '✕' : '…'}
+      </span>
+
+      <span className="db-room-name">
+        Room {roomNumber}
+      </span>
+
+      <span className="db-room-status">
+        {statusText}
+      </span>
+    </button>
+  );
+})}
+  </div>
+
+  <div className="db-room-selection-summary">
+    <span>
+      {getSelectedRoomNumbers().length} room(s) selected
+    </span>
+
+    <strong>
+      {getSelectedRoomNumbers().length
+        ? getSelectedRoomNumbers().map(room => `Room ${room}`).join(', ')
+        : 'No rooms selected'}
+    </strong>
+  </div>
+</div>
             <div className="db-form-group">
               <label>Admin Remarks</label>
               <textarea 
@@ -545,10 +692,24 @@ const Bookings = () => {
             <button 
               className="db-action-btn" 
               style={{ width: '100%', marginTop: '1rem', background: '#10b981' }}
-              disabled={actionLoading}
+              disabled={
+  actionLoading ||
+  availabilityLoading ||
+  Boolean(availabilityError) ||
+  getSelectedRoomNumbers().length === 0 ||
+  !getSelectedRoomNumbers().every(
+    room => roomAvailability[room] === true
+  )
+}
               onClick={() => handleApproveBooking(selectedBooking.id)}
             >
-              {actionLoading ? "Processing..." : "Approve & Send WhatsApp"}
+              {actionLoading
+  ? "Processing..."
+  : availabilityLoading
+    ? "Checking availability..."
+    : availabilityError
+      ? "Availability unavailable"
+      : "Approve & Send WhatsApp"}
             </button>
             <button className="db-action-btn secondary" style={{ width: '100%', marginTop: '0.5rem' }} onClick={() => setShowActionModal(null)}>Cancel</button>
           </div>
@@ -688,7 +849,141 @@ const Bookings = () => {
             padding-left: 1rem !important;
           }
         }
-      `}</style>
+          .db-room-help {
+  color: #888;
+  font-size: 0.75rem;
+  margin: 0 0 0.75rem 0;
+}
+
+.db-room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.db-room-option {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 1rem;
+  background: #0f0f11;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.db-room-option:hover {
+  border-color: #cca35e;
+  background: rgba(204, 163, 94, 0.08);
+}
+
+.db-room-option.selected {
+  border: 1px solid #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.db-room-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #242424;
+  color: #cca35e;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.db-room-option.selected .db-room-icon {
+  background: #10b981;
+  color: #07150e;
+}
+
+.db-room-name {
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.db-room-status {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.db-room-option.selected .db-room-status {
+  color: #10b981;
+}
+
+.db-room-selection-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  background: rgba(204, 163, 94, 0.07);
+  border: 1px solid #333;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.db-room-selection-summary strong {
+  color: #cca35e;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .db-room-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  .db-room-option.available {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.10);
+}
+
+.db-room-option.available .db-room-icon {
+  background: #10b981;
+  color: #07150e;
+}
+
+.db-room-option.available .db-room-status {
+  color: #10b981;
+}
+
+.db-room-option.unavailable {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.10);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.db-room-option.unavailable .db-room-icon {
+  background: #ef4444;
+  color: #fff;
+}
+
+.db-room-option.unavailable .db-room-status {
+  color: #ef4444;
+}
+
+.db-room-option.not-verified {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.db-room-option:disabled:hover {
+  border-color: inherit;
+  background: inherit;
+}
+  
+      `}
+      
+      </style>
     </div>
   );
 };

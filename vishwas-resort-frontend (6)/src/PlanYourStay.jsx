@@ -615,6 +615,8 @@ const PlanYourStay = () => {
   const [existingBookings, setExistingBookings] = useState([]);
   const [maintenanceBlocks, setMaintenanceBlocks] = useState([]);
   const [availabilityError, setAvailabilityError] = useState('');
+  const [availabilityLoading, setAvailabilityLoading] = useState(true);
+  const [availabilityLoadError, setAvailabilityLoadError] = useState('');
   const [rates, setRates] = useState(null);
 
   // Fetch the resort's current per-pax rates once, for the live price
@@ -631,84 +633,149 @@ const PlanYourStay = () => {
   ];
 
   useEffect(() => {
-    Promise.all([
-      api('/api/bookings/availability').catch(() => []),
-      api('/api/rooms/maintenance').catch(() => [])
-    ])
+  setAvailabilityLoading(true);
+  setAvailabilityLoadError('');
+
+  Promise.all([
+    api('/api/bookings/availability'),
+    api('/api/rooms/maintenance')
+  ])
     .then(([bookings, maintenance]) => {
       setExistingBookings(bookings);
       setMaintenanceBlocks(maintenance);
     })
-    .catch(err => console.warn("Could not fetch direct room statuses. Operating with basic rules.", err));
-  }, []);
+    .catch((err) => {
+      console.error("Could not verify room availability:", err);
+      setAvailabilityLoadError(
+        "We couldn't verify room availability right now. Please try again."
+      );
+    })
+    .finally(() => {
+      setAvailabilityLoading(false);
+    });
+}, []);
 
   useEffect(() => {
-    validateRoomCapacity();
-  }, [checkIn, checkOut, groupType, familyCount]);
+  validateRoomCapacity();
+}, [
+  checkIn,
+  checkOut,
+  adults,
+  children,
+  groupType,
+  familyCount,
+  existingBookings,
+  maintenanceBlocks,
+  availabilityLoading,
+  availabilityLoadError
+]);
 
-  const validateRoomCapacity = () => {
-    setAvailabilityError('');
-    if (!checkIn || !checkOut) return;
+  const addDays = (dateString, days = 1) => {
+  const [year, month, day] = dateString.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
 
-    const start = new Date(checkIn);
-    const end = new Date(checkOut);
+  date.setDate(date.getDate() + days);
 
-    if (start >= end) {
-      setAvailabilityError("Check-out date must be after your Check-in date.");
-      return;
-    }
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
 
-    const neededRooms = groupType === 'multiple_families' ? familyCount : 1;
-    let tempDate = new Date(start);
-    
-    while (tempDate <= end) {
-      const activeNight = new Date(tempDate);
-      const blockedRooms = new Set();
+  return `${yyyy}-${mm}-${dd}`;
+};
 
-      existingBookings.forEach(b => {
-        const bStatus = String(b.status).toUpperCase();
-        if (bStatus === 'REJECTED' || bStatus === 'CHECKED_OUT') return;
+const validateRoomCapacity = () => {
+  setAvailabilityError('');
 
-        const bIn = new Date(b.checkInDate);
-        const bOut = new Date(b.checkOutDate);
+  if (availabilityLoading || availabilityLoadError) return;
+  if (!checkIn || !checkOut) return;
 
-        if (activeNight >= bIn && activeNight <= bOut) {
-          if (b.allocatedRooms) {
-            b.allocatedRooms.split(',').forEach(r => blockedRooms.add(r.trim()));
-          } else {
-            const req = b.requiredRooms || 1;
-            for (let i = 0; i < req; i++) {
-              blockedRooms.add(`pending-placeholder-${b.id}-${i}`);
-            }
-          }
-        }
-      });
+  if (checkOut <= checkIn) {
+    setAvailabilityError(
+      "Check-out date must be after your Check-in date."
+    );
+    return;
+  }
 
-      maintenanceBlocks.forEach(block => {
-        const blockIn = new Date(block.startDate);
-        const blockOut = new Date(block.endDate);
+  const roomsRequiredByGuests = Math.ceil((adults + children) / 6);
 
-        if (activeNight >= blockIn && activeNight <= blockOut) {
-          blockedRooms.add(block.roomNumber);
-        }
-      });
+const neededRooms =
+  groupType === 'multiple_families'
+    ? Math.max(familyCount, roomsRequiredByGuests)
+    : roomsRequiredByGuests;
+  // Check each occupied night.
+  // Check-in is included; checkout is excluded.
+  for (
+    let activeNight = checkIn;
+    activeNight < checkOut;
+    activeNight = addDays(activeNight)
+  ) {
+    const blockedRooms = new Set();
 
-      const availableCount = 4 - blockedRooms.size;
+    existingBookings.forEach((booking) => {
+      const status = String(booking.status).toUpperCase();
 
-      if (availableCount < neededRooms) {
-        const optionsText = activeNight.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        setAvailabilityError(
-          `Overlapping conflict on night of ${optionsText}. Only ${availableCount} room(s) available, but your selection requires ${neededRooms}.`
-        );
+      // Only confirmed and checked-in bookings reserve rooms.
+      if (status !== 'CONFIRMED' && status !== 'CHECKED_IN') {
         return;
       }
 
-      tempDate.setDate(tempDate.getDate() + 1);
+      const bookingCheckIn = booking.checkInDate;
+      const bookingCheckOut = booking.checkOutDate;
+
+      if (
+        activeNight >= bookingCheckIn &&
+        activeNight < bookingCheckOut &&
+        booking.allocatedRooms
+      ) {
+        booking.allocatedRooms
+          .split(',')
+          .map(room => room.trim())
+          .filter(Boolean)
+          .forEach(room => blockedRooms.add(room));
+      }
+    });
+
+    maintenanceBlocks.forEach((block) => {
+      // Maintenance start and end dates are inclusive.
+      if (
+        activeNight >= block.startDate &&
+        activeNight <= block.endDate
+      ) {
+        blockedRooms.add(String(block.roomNumber).trim());
+      }
+    });
+
+    const availableCount = 4 - blockedRooms.size;
+
+    if (availableCount < neededRooms) {
+      const displayDate = new Date(
+        `${activeNight}T00:00:00`
+      ).toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short'
+      });
+
+      setAvailabilityError(
+        `Conflict on ${displayDate}. Only ${availableCount} room(s) are available, but your selection requires ${neededRooms}.`
+      );
+
+      return;
     }
-  };
+  }
+};
 
   const handleSaveDetails = async () => {
-    if (availabilityError) return;
+    if (
+  availabilityLoading ||
+  availabilityLoadError ||
+  availabilityError ||
+  adults + children > 24 ||
+  !checkIn ||
+  !checkOut ||
+  checkOut <= checkIn
+) {
+  return;
+}
     try {
       const booking = await api('/api/bookings/details', { 
         method: 'POST', 
@@ -731,7 +798,13 @@ const PlanYourStay = () => {
     }
   };
 
-  const todayString = new Date().toISOString().split('T')[0];
+  const today = new Date();
+
+const todayString = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, '0'),
+  String(today.getDate()).padStart(2, '0')
+].join('-');
 
   return (
     <>
@@ -769,7 +842,15 @@ const PlanYourStay = () => {
                     className="form-control" 
                     min={todayString}
                     value={checkIn} 
-                    onChange={(e) => setCheckIn(e.target.value)} 
+                    onChange={(e) => {
+  const selectedDate = e.target.value;
+
+  setCheckIn(selectedDate);
+
+  if (checkOut && checkOut <= selectedDate) {
+    setCheckOut('');
+  }
+}} 
                   />
                 </div>
                 <div className="form-group">
@@ -777,7 +858,7 @@ const PlanYourStay = () => {
                   <input 
                     type="date" 
                     className="form-control" 
-                    min={checkIn || todayString}
+                    min={checkIn ? addDays(checkIn) : todayString}
                     value={checkOut} 
                     onChange={(e) => setCheckOut(e.target.value)} 
                   />

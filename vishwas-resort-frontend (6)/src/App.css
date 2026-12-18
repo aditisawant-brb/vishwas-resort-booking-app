@@ -1,17 +1,19 @@
+
 /* =========================================================
-   1. GLOBAL PAGE & LAYOUT RESET (CRITICAL FOR EDGE-TO-EDGE)
+   1. GLOBAL PAGE & LAYOUT RESET
    ========================================================= */
-html, body, #root {
+
+html,
+body,
+#root {
   margin: 0;
   padding: 0;
   width: 100% !important;
   max-width: 100% !important;
   overflow-x: hidden;
-  background-color: #FAF6F0; /* Warm resort cream */
+  background-color: #FAF6F0;
 }
 
-/* This is the magic trick: forces any section to ignore 
-   stubborn parent containers and stretch exactly 100% of the screen */
 .full-width-section {
   width: 100vw !important;
   position: relative;
@@ -22,10 +24,9 @@ html, body, #root {
   box-sizing: border-box;
 }
 
-/* Common Font Styles for consistency */
 .display-serif {
-  font-family: 'Playfair Display', serif;
-  color: #1A331E; /* Dark Forest Green */
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #1A331E;
 }
 
 .text-sans {
@@ -35,84 +36,186 @@ html, body, #root {
 
 
 /* =========================================================
-   2. HERO SECTION
+   2. HERO SECTION — REFERENCE DESIGN
    ========================================================= */
+
 .hero-section {
-  min-height: 95vh;
-  padding: 120px 0;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 0;
   display: flex;
   align-items: center;
-  /* Add your gorgeous background image here */
-  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), url('/path-to-your-image.jpg'); 
+  position: relative;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   color: #ffffff;
 }
 
-.hero-section .location-tag {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-}
-
-.hero-section h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin: 20px 0;
-}
-
-.hero-section p {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  opacity: 0.9;
-  max-width: 650px;
-  margin-bottom: 40px;
-}
-
-.hero-section .hero-btns {
+.hero-overlay {
+  width: 100%;
+  min-height: 100vh;
+  height: 100%;
   display: flex;
-  gap: 20px;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.35)
+  );
+}
+
+.hero-row {
   align-items: center;
 }
 
-.btn-book-escape {
-  color: #ffffff !important;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  border-bottom: 2px solid #ffffff;
-  text-decoration: none;
-  padding: 8px 0;
-  transition: opacity 0.3s ease;
+.hero-section .col-lg-7 {
+  padding-top: 0;
 }
 
-.btn-book-escape:hover {
-  opacity: 0.8;
+/* Location */
+
+.hero-location {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #eee5d9 !important;
+  text-decoration: none;
+  text-transform: uppercase;
+  margin-bottom: 0;
 }
 
-.btn-virtual-tour {
-  border: 2px solid #ffffff;
-  color: #ffffff !important;
-  padding: 10px 24px;
-  border-radius: 30px;
+/* Main Heading */
+
+.hero-section .hero-title {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(48px, 5vw, 76px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -2px !important;
+  color: #FFFFFF !important;
+  text-align: left !important;
+  margin-top: 30px !important;
+  margin-bottom: 28px !important;
+}
+
+.hero-highlight {
+  color: #E5B832 !important;
+  font-weight: 800 !important;
+}
+
+/* Description */
+
+.hero-section .hero-description {
   font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: #FFFFFF;
+  text-align: left;
+  max-width: 570px;
+  margin-bottom: 40px;
+  opacity: 1;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-btn,
+.hero-outline-btn {
+  min-height: 52px;
+  padding: 15px 32px !important;
+  border-radius: 4px !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   transition: all 0.3s ease;
+  text-decoration: none;
 }
 
-.btn-virtual-tour:hover {
-  background-color: #ffffff;
-  color: #1A331E !important;
+.hero-btn {
+  background: #183B24 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #183B24 !important;
+}
+
+.hero-btn:hover {
+  background: #285B35 !important;
+  border-color: #285B35 !important;
+  color: #FFFFFF !important;
+}
+
+.hero-outline-btn {
+  background: rgba(255,255,255,0.08) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,0.55) !important;
+}
+
+.hero-outline-btn:hover {
+  background: #FFFFFF !important;
+  color: #183B24 !important;
+}
+
+/* Scroll Indicator */
+
+.hero-section .scroll-indicator {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  width: max-content;
+  color: #FFFFFF;
+}
+
+.hero-section .scroll-indicator span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.mouse {
+  width: 24px;
+  height: 40px;
+  border: 1.5px solid rgba(255,255,255,0.8);
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+}
+
+.wheel {
+  width: 3px;
+  height: 7px;
+  background: #E5B832;
+  border-radius: 5px;
 }
 
 
 /* =========================================================
    3. ABOUT SECTION
    ========================================================= */
+
 .about-section {
   background-color: #FAF6F0;
   padding: 100px 0;
@@ -130,6 +233,7 @@ html, body, #root {
 /* =========================================================
    4. AMENITIES SECTION
    ========================================================= */
+
 .amenities-section {
   background-color: #ffffff;
   padding: 100px 0;
@@ -137,8 +241,9 @@ html, body, #root {
 
 
 /* =========================================================
-   5. GALLERY PREVIEW SECTION
+   5. GALLERY SECTION
    ========================================================= */
+
 .gallery-section {
   background-color: #FAF6F0;
   padding: 100px 0;
@@ -148,6 +253,7 @@ html, body, #root {
 /* =========================================================
    6. REVIEWS SECTION
    ========================================================= */
+
 .reviews-section {
   background-color: #ffffff;
   padding: 100px 0;
@@ -155,10 +261,11 @@ html, body, #root {
 
 
 /* =========================================================
-   7. CTA SECTION (CALL TO ACTION)
+   7. CTA SECTION
    ========================================================= */
+
 .cta-section {
-  background-color: #1A331E; /* Rich dark forest green */
+  background-color: #1A331E;
   color: #ffffff;
   padding: 120px 0;
   text-align: center;
@@ -174,8 +281,51 @@ html, body, #root {
 /* =========================================================
    8. FOOTER SECTION
    ========================================================= */
+
 .footer-section {
-  background-color: #112214; /* Extra dark green/black */
+  background-color: #112214;
   color: #FAF6F0;
   padding: 80px 0 40px 0;
+}
+
+
+/* =========================================================
+   9. RESPONSIVE HERO
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero-section {
+    min-height: 100vh;
+    height: auto;
+    padding: 120px 0 100px;
+  }
+
+  .hero-overlay {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .hero-section .hero-title {
+    font-size: 48px !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-section .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-btn,
+  .hero-outline-btn {
+    padding: 13px 20px !important;
+  }
+
+  .hero-section .scroll-indicator {
+    bottom: 20px;
+  }
 }

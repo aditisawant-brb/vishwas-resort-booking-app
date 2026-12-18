@@ -1,78 +1,161 @@
 /* =========================================================
-                      NAVBAR STYLES
+   NAVBAR
    ========================================================= */
+
 .custom-navbar {
-  background-color: rgba(250, 246, 240, 0.95) !important; /* Soft cream with slight transparency */
-  backdrop-filter: blur(10px); /* Modern frosted-glass effect */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  padding: 15px 0;
-  transition: all 0.3s ease;
+  height: var(--nav-h, 85px);
+  background-color: rgba(249, 246, 241, 0.92) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: none;
+  padding: 0 !important;
+  transition: background-color 0.3s var(--ease-smooth);
 }
 
-/* Brand Logo & Text */
+/* ── Logo ── */
 .logo-img {
-  height: 45px;
-  width: auto;
+  height: 46px;
+  width: 46px;
   border-radius: 50%;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .logo-text {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  color: #1A331E !important; /* Dark Forest Green */
-  font-size: 1.3rem;
-  letter-spacing: 0.5px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--forest) !important;
 }
 
-/* Navigation Links */
+/* ── Nav links ──
+   Fixed min-width + hidden bold ghost prevents layout shift on weight change.
+   Technique: ::after pseudo-element pre-reserves bold width. */
 .custom-navbar .nav-link {
-  font-family: 'Montserrat', sans-serif;
-  color: #555555 !important;
-  font-weight: 500;
-  font-size: 0.95rem;
-  padding: 8px 16px !important;
-  transition: color 0.3s ease;
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm-grey) !important;
+  padding: 6px 0 !important;
+  margin: 0 14px;
+  transition: color 0.25s var(--ease-smooth);
+  white-space: nowrap;
+
+  /* Underline via ::after */
+}
+
+/* Reserve space for the bold state so width never shifts */
+.custom-navbar .nav-link::before {
+  display: block;
+  content: attr(data-text);
+  font-weight: 600;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  speak: never;
+}
+
+/* Animated underline */
+.custom-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--forest);
+  transition: width 0.3s var(--ease-smooth);
 }
 
 .custom-navbar .nav-link:hover,
 .custom-navbar .nav-link.active {
-  color: #1A331E !important; /* Turns dark green on hover/active scroll */
-  font-weight: 600;
+  color: var(--forest) !important;
+  font-weight: 500;
 }
+/* 
+.custom-navbar .nav-link:hover::after,
+.custom-navbar .nav-link.active::after {
+  width: 100%;
+} */
 
-/* =========================================================
-             THE "BOOK NOW" CAPSULE BUTTON
-   ========================================================= */
+/* ── Book Now button ── */
 .book-btn {
-  background-color: #1A331E !important; /* Forest Green */
-  color: #ffffff !important;
-  font-family: 'Montserrat', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 1px;
-  padding: 10px 24px !important;
-  border-radius: 30px !important; /* Pill/Capsule shape */
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff !important;
+  background-color: var(--forest) !important;
+  border-radius: 3px;
+  padding: 10px 22px !important;
   text-decoration: none !important;
-  display: inline-block;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(26, 51, 30, 0.2);
-  text-align: center;
+  transition: background-color 0.25s var(--ease-smooth),
+              box-shadow 0.25s var(--ease-smooth);
+  box-shadow: 0 2px 8px rgba(29, 61, 34, 0.18);
 }
 
 .book-btn:hover {
-  background-color: #2c4c31 !important; /* Slightly lighter green on hover */
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(26, 51, 30, 0.3);
-  color: #ffffff !important;
+  background-color: var(--forest-deep) !important;
+  box-shadow: 0 4px 16px rgba(29, 61, 34, 0.28);
+  color: #fff !important;
+  /* NO translateY */
 }
 
-/* Mobile Toggle Hamburger Button */
+/* ── Mobile toggler ── */
 .navbar-toggler {
   border: none !important;
   outline: none !important;
+  box-shadow: none !important;
 }
 
 .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(26, 51, 30, 0.8)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(29,61,34,0.8)' stroke-width='1.8' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+
+/* ── Smooth Mobile Dropdown (Absolute Overlay) ── */
+@media (max-width: 992px) {
+  .custom-navbar .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: rgb(249, 246, 241) !important;
+    padding: 20px 0 30px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    
+    /* Override Bootstrap's height transition */
+    display: block !important;
+    height: auto !important;
+    
+    /* Custom Smooth Animation */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+    z-index: -1;
+  }
+  
+  .custom-navbar .navbar-collapse.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .custom-navbar .nav-item {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  
+  .custom-navbar .book-btn {
+    margin-top: 10px;
+  }
 }

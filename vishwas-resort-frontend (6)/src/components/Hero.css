@@ -213,6 +213,7 @@
   .hero-row {
     padding-top: 100px;
     padding-bottom: 80px;
+    
     text-align: center;
     justify-content: center;
   }
@@ -224,5 +225,89 @@
   }
   .scroll-indicator {
     display: none; /* Hide on smaller viewports for cleaner aesthetics */
+  }
+}
+
+/* =========================================================
+   HERO CONTENT LEFT SPACING
+   ========================================================= */
+
+.hero-section .hero-overlay .container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: clamp(24px, 12.1vw, 207px);
+  padding-right: 24px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.hero-section .hero-row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.hero-section .hero-row > div {
+  padding-left: 0;
+}
+
+/* Mobile spacing */
+@media (max-width: 767px) {
+  .hero-section .hero-overlay .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+/* =========================================================
+   HERO CONTENT — LEFT SPACING AND ALIGNMENT
+   ========================================================= */
+
+.hero-section .hero-overlay {
+  width: 100%;
+}
+
+.hero-section .container {
+  width: 100%;
+  max-width: 1320px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+.hero-section .hero-row {
+  width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.hero-section .hero-row > div {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Responsive spacing */
+@media (max-width: 1399px) {
+  .hero-section .container {
+    max-width: 1140px !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .hero-section .container {
+    max-width: 960px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-section .container {
+    max-width: 720px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-section .container {
+    max-width: 100% !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
   }
 }
